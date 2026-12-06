@@ -15,7 +15,6 @@
   const charCount = document.getElementById('charCount');
   const createButton = document.getElementById('createButton');
   const createButtonLabel = createButton.querySelector('.button-label');
-  const resultEmpty = document.getElementById('resultEmpty');
   const resultReady = document.getElementById('resultReady');
   const resultName = document.getElementById('resultName');
   const resultTag = document.getElementById('resultTag');
@@ -98,7 +97,6 @@
     resultTag.textContent = '';
     resultName.textContent = '';
     resultReady.hidden = true;
-    resultEmpty.hidden = false;
   }
 
   function updateLivePreview() {
@@ -229,6 +227,39 @@
     setActiveView(view, {});
   }
 
+  function buildAnimatedBackground() {
+    const GOLVNI_GLYPHS = ['ᵍ', 'ᵒ', 'ˡ', '𓄹', 'ͮ', 'ᵃ', 'ⁿ', 'ᶦ', '#', '@', '*', '✳', '❖', 'G', 'P', 'T', 'N', 'Ø', '∆'];
+    const CODE_GLYPHS = ['</>', '{}', '()', ';', '#', '=>', '&&', '||', '++', '01', 'fn', 'let', 'const', '/*', '*/', '==', '!=', '[]', '<>', '=>', '::', '~/'];
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function fill(container, glyphs, count) {
+      if (!container || prefersReduced) return;
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < count; i += 1) {
+        const span = document.createElement('span');
+        span.className = container.id === 'bgCode' ? 'bg-code' : 'bg-glyph';
+        span.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        const x = Math.random() * 100;
+        const size = 12 + Math.random() * 34;
+        const duration = 9 + Math.random() * 13;
+        const delay = Math.random() * duration;
+        const opacity = 0.05 + Math.random() * 0.09;
+        const rotation = (Math.random() * 44 - 22).toFixed(1) + 'deg';
+        span.style.setProperty('--x', x.toFixed(2) + '%');
+        span.style.setProperty('--size', size.toFixed(1) + 'px');
+        span.style.setProperty('--dur', duration.toFixed(2) + 's');
+        span.style.setProperty('--delay', '-' + delay.toFixed(2) + 's');
+        span.style.setProperty('--op', opacity.toFixed(3));
+        span.style.setProperty('--rot', rotation);
+        fragment.appendChild(span);
+      }
+      container.appendChild(fragment);
+    }
+
+    fill(document.getElementById('bgGolvni'), GOLVNI_GLYPHS, 20);
+    fill(document.getElementById('bgCode'), CODE_GLYPHS, 26);
+  }
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     clearFieldError();
@@ -251,7 +282,6 @@
       currentTag = tag;
       resultName.textContent = name;
       resultTag.textContent = tag;
-      resultEmpty.hidden = true;
       resultReady.hidden = false;
       resultReady.classList.remove('play');
       void resultReady.offsetWidth;
@@ -262,9 +292,14 @@
       createButton.classList.remove('is-loading');
       createButtonLabel.textContent = 'ساخت تگ گلونی';
 
-      const resultBounds = document.getElementById('result-title').getBoundingClientRect();
-      if (resultBounds.bottom > window.innerHeight - 95) {
-        document.getElementById('result-title').scrollIntoView({ behavior: preferredScrollBehavior(), block: 'nearest' });
+      const resultBounds = document.getElementById('result-title');
+      if (resultBounds) {
+        const bounds = resultBounds.getBoundingClientRect();
+        if (bounds.bottom > window.innerHeight - 95) {
+          resultBounds.scrollIntoView({ behavior: preferredScrollBehavior(), block: 'nearest' });
+        }
+      } else {
+        resultReady.scrollIntoView({ behavior: preferredScrollBehavior(), block: 'nearest' });
       }
     }, 320);
   });
@@ -309,4 +344,5 @@
   setActiveView(initialView, { scroll: false });
   charCount.textContent = `${faNumber(usernameInput.value.length)} / ۳۰`;
   updateLivePreview();
+  buildAnimatedBackground();
 })();

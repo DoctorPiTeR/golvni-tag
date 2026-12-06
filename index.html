@@ -50,6 +50,7 @@
 
     <main class="app-main">
       <section class="page page-home" id="page-home" data-page="home" aria-labelledby="home-title">
+        <div class="page-bg" id="bgGolvni" aria-hidden="true"></div>
         <div class="home-content">
           <div class="hero">
             <span class="hero-badge" aria-hidden="true">
@@ -97,18 +98,7 @@
             </form>
           </section>
 
-          <section class="result-section" aria-labelledby="result-title">
-            <div class="result-section-heading">
-              <div>
-                <span class="section-kicker">خروجی نهایی</span>
-                <h2 id="result-title">تگ ساخته‌شده</h2>
-              </div>
-              <span class="result-step">۱</span>
-            </div>
-            <div class="empty-result" id="resultEmpty">
-              <span class="empty-result-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg></span>
-              <div><strong>تگت اینجا نمایش داده می‌شود</strong><span>برای شروع، نامت را در کادر بالا بنویس.</span></div>
-            </div>
+          <section class="result-section" aria-label="تگ ساخته‌شده">
             <div class="result-card" id="resultReady" hidden>
               <div class="result-card-top">
                 <span class="result-label"><span class="ready-dot"></span> آماده‌ی استفاده</span>
@@ -124,15 +114,11 @@
               <p class="result-footnote"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> متن را می‌توانی انتخاب کنی یا دکمه‌ی کپی را بزنی.</p>
             </div>
           </section>
-
-          <div class="privacy-note">
-            <span class="privacy-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
-            <p><strong>حریم خصوصی تو محفوظ است.</strong> ساخت تگ روی همین دستگاه انجام می‌شود و نامت به سرور ارسال نمی‌شود.</p>
-          </div>
         </div>
       </section>
 
       <section class="page page-about" id="page-about" data-page="about" aria-labelledby="about-title" hidden>
+        <div class="page-bg" id="bgCode" aria-hidden="true"></div>
         <div class="page-content">
           <div class="page-heading">
             <span class="eyebrow"><span class="eyebrow-line"></span> درباره‌ی سازنده</span>
