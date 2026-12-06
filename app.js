@@ -240,10 +240,10 @@
         span.className = container.id === 'bgCode' ? 'bg-code' : 'bg-glyph';
         span.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
         const x = Math.random() * 100;
-        const size = 12 + Math.random() * 34;
+        const size = 14 + Math.random() * 42;
         const duration = 9 + Math.random() * 13;
         const delay = Math.random() * duration;
-        const opacity = 0.05 + Math.random() * 0.09;
+        const opacity = 0.16 + Math.random() * 0.14;
         const rotation = (Math.random() * 44 - 22).toFixed(1) + 'deg';
         span.style.setProperty('--x', x.toFixed(2) + '%');
         span.style.setProperty('--size', size.toFixed(1) + 'px');
@@ -256,8 +256,8 @@
       container.appendChild(fragment);
     }
 
-    fill(document.getElementById('bgGolvni'), GOLVNI_GLYPHS, 20);
-    fill(document.getElementById('bgCode'), CODE_GLYPHS, 26);
+    fill(document.getElementById('bgGolvni'), GOLVNI_GLYPHS, 24);
+    fill(document.getElementById('bgCode'), CODE_GLYPHS, 30);
   }
 
   form.addEventListener('submit', (event) => {

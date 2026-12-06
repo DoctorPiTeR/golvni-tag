@@ -397,20 +397,22 @@ h1, h2, h3, p { margin-top: 0; }
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(72% 60% at 50% 36%, rgba(255,255,255,.74), transparent 72%);
+  z-index: 0;
+  background: radial-gradient(82% 64% at 50% 42%, rgba(255,255,255,.52), transparent 82%);
 }
 .page-bg::before {
   content: '';
   position: absolute;
   inset: -40%;
-  background: conic-gradient(from 0deg, rgba(41,86,77,.05), rgba(184,154,119,.045), rgba(41,86,77,.05));
+  z-index: 0;
+  background: conic-gradient(from 0deg, rgba(41,86,77,.13), rgba(184,154,119,.11), rgba(41,86,77,.13));
   animation: bg-spin 30s linear infinite;
-  opacity: .9;
 }
 @keyframes bg-spin { to { transform: rotate(360deg); } }
 
 .bg-glyph, .bg-code {
   position: absolute;
+  z-index: 1;
   font-weight: 700;
   opacity: 0;
   user-select: none;
@@ -421,7 +423,7 @@ h1, h2, h3, p { margin-top: 0; }
   left: var(--x);
   font-family: var(--font), 'Segoe UI Symbol', sans-serif;
   font-size: var(--size);
-  color: var(--green);
+  color: #2f6b5e;
   animation: golvni-float var(--dur) linear var(--delay) infinite;
 }
 .bg-code {
@@ -450,5 +452,5 @@ h1, h2, h3, p { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .page-bg::before, .hero-badge { animation: none; }
-  .bg-glyph, .bg-code { display: none; }
+  .bg-glyph, .bg-code { display: block; animation: none; opacity: var(--op); }
 }
