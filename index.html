@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f5f1">
+  <meta name="theme-color" content="#eef1eb">
   <meta name="description" content="با PITRON نام انگلیسی یا عددی خود را به‌سرعت به تگ گلونی تبدیل و کپی کنید.">
   <title>PITRON | ساخت تگ گلونی</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -16,31 +16,26 @@
 <body>
   <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></symbol>
-    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3.5 2"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14M3 18V5a2 2 0 0 1 2-2h4a3 3 0 0 1 3 3 3 3 0 0 1 3-3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-5a2 2 0 0 0-2 2 2 2 0 0 0-2-2H5a2 2 0 0 1-2-2Z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2a2 2 0 0 1 0-2.8l7.2-7.2A2 2 0 0 1 12 2.8h7a2 2 0 0 1 2 2v7a2 2 0 0 1-.4 1.6Z"/><circle cx="16.5" cy="7.5" r="1.25"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"/></symbol>
     <symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></symbol>
     <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></symbol>
-    <symbol id="i-messages" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 8h8M8 12h5"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-messages" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 8h8M8 12h5"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
   </svg>
 
   <div class="app-shell">
+    <span class="ambient ambient-1" aria-hidden="true"></span>
+    <span class="ambient ambient-2" aria-hidden="true"></span>
+
     <header class="topbar">
       <a class="brand" href="#home" data-navigate="home" aria-label="PITRON، خانه">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
@@ -50,16 +45,23 @@
         </svg>
         <span class="brand-type"><span class="brand-name">PITRON</span><span class="brand-subtitle">Golvni Tag Maker</span></span>
       </a>
-      <div class="header-status"><span class="status-dot"></span><span>ساخت سریع، بدون ارسال اطلاعات</span></div>
+      <div class="header-status"><span class="status-dot"></span><span>سریع، بدون ارسال اطلاعات</span></div>
     </header>
 
     <main class="app-main">
       <section class="page page-home" id="page-home" data-page="home" aria-labelledby="home-title">
         <div class="home-content">
-          <div class="home-intro">
-            <span class="eyebrow"><span class="eyebrow-line"></span> ابزار ساده‌ی گلونی</span>
+          <div class="hero">
+            <span class="hero-badge" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <rect x="1" y="1" width="46" height="46" rx="16" fill="currentColor"/>
+                <path d="M15.5 34V14h9.1a6.2 6.2 0 1 1 0 12.4h-9.1" fill="none" stroke="#F7F8F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M30.6 30.8h3.7" fill="none" stroke="#C9AD8B" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="eyebrow"><span class="eyebrow-line"></span> ابزار ساده و سریع گلونی</span>
             <h1 id="home-title">ساخت تگ گلونی</h1>
-            <p>نامت را وارد کن، تگ اختصاصی‌ات را بساز و با یک لمس کپی کن.</p>
+            <p>نام انگلیسی یا عددی‌ات را بنویس، تگ اختصاصی‌ات را بساز و با یک لمس کپی کن.</p>
           </div>
 
           <section class="builder-card" aria-labelledby="builder-title">
@@ -69,7 +71,7 @@
                 <span class="section-kicker">سازنده‌ی تگ</span>
                 <h2 id="builder-title">نامت را وارد کن</h2>
               </div>
-              <span class="step-label">سریع و رایگان</span>
+              <span class="step-label">۲ ثانیه</span>
             </div>
 
             <form id="builderForm" class="builder-form" novalidate>
@@ -81,6 +83,12 @@
               </div>
               <p class="field-hint" id="inputHint">فقط حروف انگلیسی و عدد؛ از ۱ تا ۳۰ کاراکتر.</p>
               <p class="field-error" id="inputError" role="alert" hidden></p>
+
+              <div class="live-preview" id="livePreview" aria-live="polite" data-empty="true">
+                <span class="live-preview-label">پیش‌نمایش زنده</span>
+                <span class="live-preview-tag" id="liveTag" dir="ltr"></span>
+              </div>
+
               <button class="button button-primary create-button" id="createButton" type="submit">
                 <svg class="icon button-icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
                 <span class="button-label">ساخت تگ گلونی</span>
@@ -95,7 +103,7 @@
                 <span class="section-kicker">خروجی نهایی</span>
                 <h2 id="result-title">تگ ساخته‌شده</h2>
               </div>
-              <span class="result-step">۲</span>
+              <span class="result-step">۱</span>
             </div>
             <div class="empty-result" id="resultEmpty">
               <span class="empty-result-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg></span>
@@ -124,77 +132,36 @@
         </div>
       </section>
 
-      <section class="page page-history" id="page-history" data-page="history" aria-labelledby="history-title" hidden>
-        <div class="page-content">
-          <div class="page-heading">
-            <button class="back-button" type="button" data-back><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>بازگشت</span></button>
-            <span class="eyebrow"><span class="eyebrow-line"></span> تگ‌های ذخیره‌شده</span>
-            <h1 id="history-title">تاریخچه</h1>
-            <p>تگ‌های اخیرت در همین مرورگر نگه داشته می‌شوند.</p>
-          </div>
-          <div class="history-toolbar">
-            <div class="history-count-wrap"><span class="history-count-icon"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg></span><span><strong id="historyCount">۰ تگ</strong><small>ذخیره‌شده روی این دستگاه</small></span></div>
-            <button class="button button-quiet button-clear" id="clearHistoryButton" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>پاک‌کردن</span></button>
-          </div>
-          <div class="history-list" id="historyList" aria-live="polite"></div>
-          <div class="storage-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span>تاریخچه فقط در حافظه‌ی محلی مرورگر ذخیره می‌شود.</span></div>
-        </div>
-      </section>
-
-      <section class="page page-guide" id="page-guide" data-page="guide" aria-labelledby="guide-title" hidden>
-        <div class="page-content">
-          <div class="page-heading">
-            <button class="back-button" type="button" data-back><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>بازگشت</span></button>
-            <span class="eyebrow"><span class="eyebrow-line"></span> راهنمای کوتاه</span>
-            <h1 id="guide-title">چطور از PITRON استفاده کنم؟</h1>
-            <p>ساخت تگ در چند قدم ساده انجام می‌شود.</p>
-          </div>
-          <section class="guide-card" aria-label="مراحل ساخت تگ">
-            <h2 class="card-title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span> راهنمای ساخت تگ</h2>
-            <ol class="steps-list">
-              <li><span class="step-number">۱</span><div><strong>یک نام انتخاب کن</strong><p>نام باید با حروف انگلیسی یا عدد نوشته شود و بین ۱ تا ۳۰ کاراکتر باشد.</p></div></li>
-              <li><span class="step-number">۲</span><div><strong>تگ را بساز</strong><p>نام را در صفحه‌ی خانه وارد کن و دکمه‌ی «ساخت تگ گلونی» را بزن.</p></div></li>
-              <li><span class="step-number">۳</span><div><strong>کپی و استفاده کن</strong><p>روی «کپی تگ» بزن؛ پیام تأیید فقط وقتی نمایش داده می‌شود که کپی موفق باشد.</p></div></li>
-            </ol>
-          </section>
-          <section class="faq-section" aria-labelledby="faq-title">
-            <div class="faq-heading"><span class="section-kicker">پاسخ‌های کوتاه</span><h2 id="faq-title">پرسش‌های متداول</h2></div>
-            <details class="faq-item"><summary>چه کاراکترهایی برای نام مجاز هستند؟<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary><p>فقط حروف لاتین A تا Z و رقم‌های انگلیسی 0 تا 9 پذیرفته می‌شوند. فاصله، حروف فارسی و نشانه‌ها مجاز نیستند.</p></details>
-            <details class="faq-item"><summary>آیا نام یا تگ من به سرور فرستاده می‌شود؟<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary><p>خیر. تگ در مرورگر خودت ساخته می‌شود. تاریخچه، در صورت فعال‌بودن حافظه‌ی مرورگر، فقط در LocalStorage همین دستگاه می‌ماند.</p></details>
-            <details class="faq-item"><summary>اگر دکمه‌ی کپی کار نکرد چه کنم؟<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary><p>متن تگ قابل انتخاب است؛ آن را انتخاب و از گزینه‌ی کپی مرورگر استفاده کن. PITRON در صورت امکان از روش جایگزین کپی هم استفاده می‌کند.</p></details>
-            <details class="faq-item"><summary>چطور تاریخچه را پاک کنم؟<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary><p>از بخش «تاریخچه» روی «پاک‌کردن» بزن و حذف را تأیید کن. این کار فقط داده‌های ذخیره‌شده در همین مرورگر را پاک می‌کند.</p></details>
-          </section>
-        </div>
-      </section>
-
       <section class="page page-about" id="page-about" data-page="about" aria-labelledby="about-title" hidden>
         <div class="page-content">
           <div class="page-heading">
-            <button class="back-button" type="button" data-back><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span>بازگشت</span></button>
             <span class="eyebrow"><span class="eyebrow-line"></span> درباره‌ی سازنده</span>
             <h1 id="about-title">پشت PITRON</h1>
             <p>آشنایی با سازنده و راه‌های ارتباطی.</p>
           </div>
           <section class="profile-card" aria-label="معرفی سازنده">
-            <div class="profile-topline"><span class="profile-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="16" fill="currentColor"/><path d="M15.5 34V14h9.1a6.2 6.2 0 1 1 0 12.4h-9.1" fill="none" stroke="#F7F8F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.6 30.8h3.7" fill="none" stroke="#C9AD8B" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="profile-label">سازنده‌ی PITRON</span></div>
+            <div class="profile-topline">
+              <span class="profile-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="16" fill="currentColor"/><path d="M15.5 34V14h9.1a6.2 6.2 0 1 1 0 12.4h-9.1" fill="none" stroke="#F7F8F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.6 30.8h3.7" fill="none" stroke="#C9AD8B" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+              <span class="profile-label">سازنده‌ی PITRON</span>
+            </div>
             <h2 id="about-title-name">امیر کشوری</h2>
             <p class="profile-nickname">دکتر پیتر <span dir="ltr">(Doctor PiTeR)</span></p>
-            <p class="profile-description">PITRON برای ساخت سریع و ساده‌ی تگ گلونی طراحی شده است.</p>
+            <p class="profile-description">PITRON برای ساخت سریع و ساده‌ی تگ گلونی طراحی شده است تا در کمترین زمان، تگ اختصاصی‌ات را داشته باشی.</p>
           </section>
           <section class="social-section" aria-labelledby="social-title">
             <div class="social-heading"><div><span class="section-kicker">در ارتباط باشیم</span><h2 id="social-title">راه‌های ارتباطی</h2></div><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></div>
             <div class="social-list">
               <a class="social-link" href="https://rubika.ir/Dr_am1r" rel="noopener noreferrer">
-                <span class="social-icon rubika-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></span><span class="social-text"><strong>روبیکا</strong><bdi dir="ltr">@Dr_am1r</bdi></span><svg class="icon social-external"><use href="#i-external"></use></svg>
+                <span class="social-icon rubika-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></span><span class="social-text"><strong>روبیکا</strong><bdi dir="ltr">@Dr_am1r</bdi></span><svg class="icon social-external" aria-hidden="true"><use href="#i-external"></use></svg>
               </a>
               <a class="social-link" href="https://t.me/acc_pi" rel="noopener noreferrer">
-                <span class="social-icon telegram-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></span><span class="social-text"><strong>تلگرام</strong><bdi dir="ltr">@acc_pi</bdi></span><svg class="icon social-external"><use href="#i-external"></use></svg>
+                <span class="social-icon telegram-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></span><span class="social-text"><strong>تلگرام</strong><bdi dir="ltr">@acc_pi</bdi></span><svg class="icon social-external" aria-hidden="true"><use href="#i-external"></use></svg>
               </a>
               <a class="social-link" href="https://www.instagram.com/amir.keshvari_official/" rel="noopener noreferrer">
-                <span class="social-icon instagram-icon"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></span><span class="social-text"><strong>اینستاگرام</strong><bdi dir="ltr">@amir.keshvari_official</bdi></span><svg class="icon social-external"><use href="#i-external"></use></svg>
+                <span class="social-icon instagram-icon"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></span><span class="social-text"><strong>اینستاگرام</strong><bdi dir="ltr">@amir.keshvari_official</bdi></span><svg class="icon social-external" aria-hidden="true"><use href="#i-external"></use></svg>
               </a>
               <a class="social-link" href="https://splus.ir/Doctor_PiTeR" rel="noopener noreferrer">
-                <span class="social-icon splus-icon"><svg class="icon" aria-hidden="true"><use href="#i-messages"></use></svg></span><span class="social-text"><strong>سروش پلاس</strong><bdi dir="ltr">@Doctor_PiTeR</bdi></span><svg class="icon social-external"><use href="#i-external"></use></svg>
+                <span class="social-icon splus-icon"><svg class="icon" aria-hidden="true"><use href="#i-messages"></use></svg></span><span class="social-text"><strong>سروش پلاس</strong><bdi dir="ltr">@Doctor_PiTeR</bdi></span><svg class="icon social-external" aria-hidden="true"><use href="#i-external"></use></svg>
               </a>
             </div>
             <p class="social-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> با لمس هر مورد، صفحه‌ی آن حساب در وب باز می‌شود.</p>
@@ -205,8 +172,6 @@
 
     <nav class="bottom-nav" aria-label="ناوبری اصلی">
       <a class="nav-item is-active" href="#home" data-navigate="home" aria-current="page"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></span><span>خانه</span></a>
-      <a class="nav-item" href="#history" data-navigate="history"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg></span><span>تاریخچه</span></a>
-      <a class="nav-item" href="#guide" data-navigate="guide"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span><span>راهنما</span></a>
       <a class="nav-item" href="#about" data-navigate="about"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span><span>سازنده</span></a>
     </nav>
   </div>
@@ -215,15 +180,5 @@
     <span class="toast-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
     <span class="toast-message" id="toastMessage"></span>
   </div>
-
-  <dialog class="confirm-dialog" id="clearDialog" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
-    <div class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></div>
-    <h2 id="dialogTitle">پاک‌کردن تاریخچه؟</h2>
-    <p id="dialogDescription">همه‌ی تگ‌های ذخیره‌شده از این مرورگر حذف می‌شوند. این کار قابل بازگشت نیست.</p>
-    <div class="dialog-actions">
-      <button class="button button-quiet" id="cancelClearButton" type="button">انصراف</button>
-      <button class="button button-danger" id="confirmClearButton" type="button"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>پاک‌کردن تاریخچه</span></button>
-    </div>
-  </dialog>
 </body>
 </html>
