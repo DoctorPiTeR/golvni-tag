@@ -1,0 +1,13 @@
+.cache/
+.local/
+__pycache__/
+*.py[cod]
+.venv/
+instance/
+uploads/
+.env
+meski-ghasedak/
+meski-ghasedak.zip
+
+image-search/
+.pytest_cache/

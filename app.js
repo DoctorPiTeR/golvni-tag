@@ -1,348 +1,65 @@
 (() => {
-  'use strict';
-
-  const SUFFIX = '| ᵍᵒˡ𓄹ͮᵃⁿᶦ';
-  const VALID_VIEWS = new Set(['home', 'about']);
-  const VIEW_TITLES = {
-    home: 'ساخت تگ گلونی',
-    about: 'درباره‌ی سازنده'
-  };
-
-  const form = document.getElementById('builderForm');
-  const usernameInput = document.getElementById('username');
-  const inputWrap = document.getElementById('inputWrap');
-  const inputError = document.getElementById('inputError');
-  const charCount = document.getElementById('charCount');
-  const createButton = document.getElementById('createButton');
-  const createButtonLabel = createButton.querySelector('.button-label');
-  const resultReady = document.getElementById('resultReady');
-  const resultName = document.getElementById('resultName');
-  const resultTag = document.getElementById('resultTag');
-  const copyResultButton = document.getElementById('copyResultButton');
-  const livePreview = document.getElementById('livePreview');
-  const liveTag = document.getElementById('liveTag');
-  const toast = document.getElementById('toast');
-  const toastMessage = document.getElementById('toastMessage');
-  const pageElements = [...document.querySelectorAll('[data-page]')];
-  const navItems = [...document.querySelectorAll('.nav-item[data-navigate]')];
-  const numberFormatter = new Intl.NumberFormat('fa-IR');
-
-  let activeView = 'home';
-  let currentTag = '';
-  let toastTimer = 0;
-  let toastHideTimer = 0;
-
-  function faNumber(value) {
-    return numberFormatter.format(value);
-  }
-
-  function preferredScrollBehavior() {
-    try {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    } catch (_error) {
-      return 'smooth';
-    }
-  }
-
-  function validateName(value) {
-    if (value.length === 0 || value.trim().length === 0) {
-      return { error: 'لطفاً نام خود را وارد کن.' };
-    }
-    if (value.length > 30) {
-      return { error: 'طول نام نباید بیشتر از ۳۰ کاراکتر باشد.' };
-    }
-    if (!/^[A-Za-z0-9]+$/.test(value)) {
-      return { error: 'فقط حروف انگلیسی و عدد مجاز است؛ فاصله و نشانه‌ها را حذف کن.' };
-    }
-    return { name: value };
-  }
-
-  function styleName(name) {
-    let output = '';
-    for (const character of name) {
-      const code = character.codePointAt(0);
-      if (code >= 65 && code <= 90) {
-        output += String.fromCodePoint(0x1D63C + (code - 65));
-      } else if (code >= 97 && code <= 122) {
-        output += String.fromCodePoint(0x1D656 + (code - 97));
-      } else if (code >= 48 && code <= 57) {
-        output += String.fromCodePoint(0x1D7EC + (code - 48));
-      } else {
-        output += character;
-      }
-    }
-    return output;
-  }
-
-  function makeTag(name) {
-    return `${styleName(name)} ${SUFFIX}`;
-  }
-
-  function setFieldError(message) {
-    inputError.textContent = message;
-    inputError.hidden = false;
-    inputWrap.classList.add('has-error');
-    usernameInput.setAttribute('aria-invalid', 'true');
-  }
-
-  function clearFieldError() {
-    inputError.textContent = '';
-    inputError.hidden = true;
-    inputWrap.classList.remove('has-error');
-    usernameInput.setAttribute('aria-invalid', 'false');
-  }
-
-  function clearResult() {
-    currentTag = '';
-    resultTag.textContent = '';
-    resultName.textContent = '';
-    resultReady.hidden = true;
-  }
-
-  function updateLivePreview() {
-    const value = usernameInput.value;
-    if (value.length > 0 && /^[A-Za-z0-9]+$/.test(value) && value.length <= 30) {
-      liveTag.textContent = makeTag(value);
-      livePreview.dataset.empty = 'false';
-    } else {
-      liveTag.textContent = value.length > 0 ? 'فقط حروف انگلیسی و عدد' : 'نامت اینجا ظاهر می‌شود';
-      livePreview.dataset.empty = 'true';
-    }
-  }
-
-  function showToast(message, kind = 'success') {
-    window.clearTimeout(toastTimer);
-    window.clearTimeout(toastHideTimer);
-    toast.classList.remove('is-visible', 'is-hiding', 'is-error');
-    toast.classList.toggle('is-error', kind === 'error');
-    toastMessage.textContent = message;
-    toast.hidden = false;
-    void toast.offsetWidth;
-    toast.classList.add('is-visible');
-
-    toastTimer = window.setTimeout(() => {
-      toast.classList.remove('is-visible');
-      toast.classList.add('is-hiding');
-      toastHideTimer = window.setTimeout(() => {
-        toast.hidden = true;
-        toast.classList.remove('is-hiding', 'is-error');
-      }, 240);
-    }, 2500);
-  }
-
-  function fallbackCopy(text) {
-    if (typeof document.execCommand !== 'function') return false;
-    const activeElement = document.activeElement;
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.setAttribute('aria-hidden', 'true');
-    textarea.dir = 'ltr';
-    textarea.style.position = 'fixed';
-    textarea.style.top = '0';
-    textarea.style.left = '-9999px';
-    textarea.style.width = '1px';
-    textarea.style.height = '1px';
-    textarea.style.padding = '0';
-    textarea.style.opacity = '0';
-    let didCopy = false;
-    try {
-      document.body.appendChild(textarea);
-      try { textarea.focus({ preventScroll: true }); } catch (_error) { textarea.focus(); }
-      textarea.select();
-      if (typeof textarea.setSelectionRange === 'function') {
-        textarea.setSelectionRange(0, textarea.value.length);
-      }
-      didCopy = document.execCommand('copy');
-    } catch (_error) {
-      didCopy = false;
-    } finally {
-      textarea.remove();
-      if (activeElement && typeof activeElement.focus === 'function') {
-        try { activeElement.focus({ preventScroll: true }); } catch (_error) { /* Ignore focus restoration errors. */ }
-      }
-    }
-    return didCopy;
-  }
-
-  async function copyText(text) {
-    if (typeof text !== 'string' || text.length === 0) return;
-    let copied = false;
-
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(text);
-        copied = true;
-      } catch (_error) {
-        copied = fallbackCopy(text);
-      }
-    } else {
-      copied = fallbackCopy(text);
-    }
-
-    if (copied) {
-      showToast('تگ با موفقیت کپی شد');
-    } else {
-      showToast('کپی انجام نشد؛ متن تگ را انتخاب و دستی کپی کن.', 'error');
-    }
-  }
-
-  function setActiveView(view, options = {}) {
-    if (!VALID_VIEWS.has(view)) view = 'home';
-    const changed = activeView !== view;
-    activeView = view;
-
-    pageElements.forEach((page) => {
-      const isCurrent = page.dataset.page === view;
-      page.classList.remove('is-entering');
-      page.hidden = !isCurrent;
-      if (isCurrent && changed && options.animate !== false) {
-        void page.offsetWidth;
-        page.classList.add('is-entering');
-      }
-    });
-
-    navItems.forEach((item) => {
-      const isCurrent = item.dataset.navigate === view;
-      item.classList.toggle('is-active', isCurrent);
-      if (isCurrent) item.setAttribute('aria-current', 'page');
-      else item.removeAttribute('aria-current');
-    });
-
-    document.title = `PITRON | ${VIEW_TITLES[view]}`;
-
-    if (changed && options.scroll !== false) {
-      try { window.scrollTo({ top: 0, behavior: preferredScrollBehavior() }); } catch (_error) { window.scrollTo(0, 0); }
-    }
-  }
-
-  function readViewFromHash() {
-    const requested = window.location.hash.replace(/^#/, '');
-    return VALID_VIEWS.has(requested) ? requested : 'home';
-  }
-
-  function navigate(view) {
-    if (!VALID_VIEWS.has(view) || view === activeView) return;
-    window.history.pushState({ pitronView: view, from: activeView }, '', `#${view}`);
-    setActiveView(view, {});
-  }
-
-  function buildAnimatedBackground() {
-    const GOLVNI_GLYPHS = ['ᵍ', 'ᵒ', 'ˡ', '𓄹', 'ͮ', 'ᵃ', 'ⁿ', 'ᶦ', '#', '@', '*', '✳', '❖', 'G', 'P', 'T', 'N', 'Ø', '∆'];
-    const CODE_GLYPHS = ['</>', '{}', '()', ';', '#', '=>', '&&', '||', '++', '01', 'fn', 'let', 'const', '/*', '*/', '==', '!=', '[]', '<>', '=>', '::', '~/'];
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function fill(container, glyphs, count) {
-      if (!container || prefersReduced) return;
-      const fragment = document.createDocumentFragment();
-      for (let i = 0; i < count; i += 1) {
-        const span = document.createElement('span');
-        span.className = container.id === 'bgCode' ? 'bg-code' : 'bg-glyph';
-        span.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-        const x = Math.random() * 100;
-        const size = 14 + Math.random() * 42;
-        const duration = 9 + Math.random() * 13;
-        const delay = Math.random() * duration;
-        const opacity = 0.16 + Math.random() * 0.14;
-        const rotation = (Math.random() * 44 - 22).toFixed(1) + 'deg';
-        span.style.setProperty('--x', x.toFixed(2) + '%');
-        span.style.setProperty('--size', size.toFixed(1) + 'px');
-        span.style.setProperty('--dur', duration.toFixed(2) + 's');
-        span.style.setProperty('--delay', '-' + delay.toFixed(2) + 's');
-        span.style.setProperty('--op', opacity.toFixed(3));
-        span.style.setProperty('--rot', rotation);
-        fragment.appendChild(span);
-      }
-      container.appendChild(fragment);
-    }
-
-    fill(document.getElementById('bgGolvni'), GOLVNI_GLYPHS, 24);
-    fill(document.getElementById('bgCode'), CODE_GLYPHS, 30);
-  }
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    clearFieldError();
-
-    const validation = validateName(usernameInput.value);
-    if (validation.error) {
-      setFieldError(validation.error);
-      usernameInput.focus();
-      return;
-    }
-
-    const name = validation.name;
-    const tag = makeTag(name);
-    createButton.disabled = true;
-    usernameInput.disabled = true;
-    createButton.classList.add('is-loading');
-    createButtonLabel.textContent = 'در حال ساخت...';
-
-    window.setTimeout(() => {
-      currentTag = tag;
-      resultName.textContent = name;
-      resultTag.textContent = tag;
-      resultReady.hidden = false;
-      resultReady.classList.remove('play');
-      void resultReady.offsetWidth;
-      resultReady.classList.add('play');
-
-      createButton.disabled = false;
-      usernameInput.disabled = false;
-      createButton.classList.remove('is-loading');
-      createButtonLabel.textContent = 'ساخت تگ گلونی';
-
-      const resultBounds = document.getElementById('result-title');
-      if (resultBounds) {
-        const bounds = resultBounds.getBoundingClientRect();
-        if (bounds.bottom > window.innerHeight - 95) {
-          resultBounds.scrollIntoView({ behavior: preferredScrollBehavior(), block: 'nearest' });
-        }
-      } else {
-        resultReady.scrollIntoView({ behavior: preferredScrollBehavior(), block: 'nearest' });
-      }
-    }, 320);
-  });
-
-  usernameInput.addEventListener('input', () => {
-    charCount.textContent = `${faNumber(usernameInput.value.length)} / ۳۰`;
-    if (!inputError.hidden) clearFieldError();
-    if (currentTag) clearResult();
-    updateLivePreview();
-  });
-
-  copyResultButton.addEventListener('click', () => {
-    if (currentTag) copyText(currentTag);
-  });
-
-  document.addEventListener('click', (event) => {
-    const navigationLink = event.target.closest('[data-navigate]');
-    if (navigationLink) {
-      const view = navigationLink.dataset.navigate;
-      if (VALID_VIEWS.has(view)) {
-        event.preventDefault();
-        navigate(view);
-      }
-    }
-  });
-
-  window.addEventListener('popstate', () => {
-    setActiveView(readViewFromHash(), {});
-  });
-
-  window.addEventListener('hashchange', () => {
-    const requestedView = readViewFromHash();
-    if (requestedView !== activeView) setActiveView(requestedView, {});
-  });
-
-  const initialView = readViewFromHash();
-  try {
-    window.history.replaceState({ pitronView: initialView, from: null }, '', window.location.href);
-  } catch (_error) {
-    // The page remains fully usable even if the browser disallows history state changes.
-  }
-  setActiveView(initialView, { scroll: false });
-  charCount.textContent = `${faNumber(usernameInput.value.length)} / ۳۰`;
-  updateLivePreview();
-  buildAnimatedBackground();
+'use strict';
+const $ = s => document.querySelector(s);
+const platforms = {telegram:'تلگرام',rubika:'روبیکا',soroush:'سروش پلاس'};
+const kinds = {channel:'کانال',group:'گروه',account:'اکانت'};
+const statuses = {pending:'در انتظار بررسی',published:'منتشرشده',rejected:'ردشده'};
+const escape = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => new Intl.NumberFormat('fa-IR').format(n);
+const date = d => { try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Tehran'}).format(new Date(d)); } catch { return ''; } };
+const icon = id => `<svg class="icon" aria-hidden="true"><use href="#icon-${id}"></use></svg>`;
+const platformLogo = p => p==='telegram'?'<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo-telegram"></use></svg>':`<img src="${p==='rubika'?'rubika.svg':'soroush.png'}" alt="">`;
+let state={view:'telegram',user:null,csrf:'',online:false,mine:[],admin:null};
+const modal=$('#modal'),body=$('#modalBody');
+let toastTimer, searchTimer;
+function notify(message){const t=$('#toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2600)}
+async function copy(text){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error();}notify('کپی شد')}catch{notify('کپی انجام نشد؛ آیدی را دستی انتخاب کنید.')}}
+async function api(path, options={}){
+ const headers={...(options.headers||{})};
+ if(options.body && !(options.body instanceof FormData)){headers['Content-Type']='application/json';options.body=JSON.stringify(options.body)}
+ if(state.csrf && !['GET','HEAD'].includes((options.method||'GET').toUpperCase()))headers['X-CSRF-Token']=state.csrf;
+ let res;try{res=await fetch('api/'+path,{...options,headers,credentials:'same-origin'});}catch{throw Error('اتصال به سرور برقرار نیست.')}
+ let data;try{data=await res.json()}catch{throw Error('سرویس سرور در دسترس نیست.')}
+ if(!res.ok)throw Error(data.error||'درخواست انجام نشد.');return data;
+}
+function open(title,html){$('#modalTitle').textContent=title;body.innerHTML=html;if(!modal.open)modal.showModal()}
+function updateAccount(){ $('#accountButton span').textContent=state.user?state.user.username:'ورود / ثبت‌نام' }
+async function session(){try{const d=await api('session');state.online=true;state.user=d.user;state.csrf=d.csrf||''}catch{state.online=false;state.user=null;state.csrf=''}$('#offlineNotice').hidden=state.online;updateAccount()}
+function setView(){let v=location.hash.slice(1);if(!['telegram','rubika','soroush','about'].includes(v))v='telegram';state.view=v;$('#marketPage').hidden=v==='about';$('#aboutPage').hidden=v!=='about';document.querySelectorAll('[data-view]').forEach(x=>x.toggleAttribute('aria-current',x.dataset.view===v));if(v!=='about'){$('#marketTitle').textContent='بازار '+platforms[v];$('#marketLogo').innerHTML=platformLogo(v);loadMarket()}document.title='PITER MARKET | '+(v==='about'?'درباره سازنده':'بازار '+platforms[v]);window.scrollTo({top:0,behavior:'auto'})}
+function listingCard(a,own=false){return `<article class="listing-card"><div class="card-top"><span class="tag">${escape(kinds[a.kind])}</span><span class="date">${escape(date(a.created))}</span></div><h3>${escape(a.title)}</h3><div class="card-stats"><div><small>تعداد اعضا / دنبال‌کننده</small><strong>${num(a.members)}</strong></div><div><small>قیمت</small><strong class="price">${num(a.price)} تومان</strong></div></div><div class="seller"><div><small>ارتباط از طریق ${escape(platforms[a.contact_platform])}</small><bdi dir="ltr">${escape(a.contact_id)}</bdi></div><button class="copy-button" data-copy="${escape(a.contact_id)}">${icon('copy')} کپی آیدی</button></div>${a.description?`<p class="description">${escape(a.description)}</p>`:''}<div class="card-actions">${own?`<span class="tag">${escape(statuses[a.status])}</span><button data-edit="${a.id}">ویرایش</button><button data-delete="${a.id}">حذف</button>`:`<button data-report="${a.id}">گزارش آگهی</button>`}</div></article>`}
+let requestId=0;
+async function loadMarket(){const id=++requestId;const v=state.view;if(v==='about')return;$('#listings').innerHTML='<div class="empty-state">در حال دریافت آگهی‌ها</div>';if(!state.online){$('#listings').innerHTML='<div class="empty-state">آگهی‌ها بدون اتصال به سرور در دسترس نیستند.</div>';$('#resultsCount').textContent='سرور در دسترس نیست';$('#bannerArea').replaceChildren();return}
+ const p=new URLSearchParams({platform:v,q:$('#query').value,kind:$('#kindFilter').value,min_price:$('#minPrice').value,max_price:$('#maxPrice').value,min_members:$('#minMembers').value,sort:$('#sort').value});
+ try{const [d,b]=await Promise.all([api('listings?'+p),api('banners?platform='+v)]);if(id!==requestId)return;$('#resultsCount').textContent=num(d.listings.length)+' آگهی';$('#listings').innerHTML=d.listings.length?d.listings.map(a=>listingCard(a)).join(''):`<div class="empty-state"><span class="empty-icon">${icon('search')}</span>آگهی‌ای برای نمایش وجود ندارد.</div>`;$('#bannerArea').innerHTML=b.banners.map(a=>`<a class="banner" href="${escape(a.url)}" target="_blank" rel="noopener noreferrer"><img src="uploads/${escape(a.image)}" alt="${escape(a.title)}"><small>تبلیغات</small></a>`).join('')}catch(e){if(id!==requestId)return;$('#resultsCount').textContent='خطا در دریافت اطلاعات';$('#listings').innerHTML=`<div class="empty-state">${escape(e.message)}</div>`}}
+function authForm(mode='login'){const reg=mode==='register';open(reg?'ثبت‌نام':'ورود',`<div class="modal-tabs"><button data-auth-mode="login">ورود</button><button data-auth-mode="register">ثبت‌نام</button></div><form id="authForm" class="form-grid"><label class="span-all">نام کاربری<input name="username" required minlength="3" maxlength="30" autocomplete="username" placeholder="حروف انگلیسی، عدد یا زیرخط"></label><label class="span-all">رمز عبور<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="${reg?'new-password':'current-password'}" placeholder="حداقل ۱۰ کاراکتر"></label><p class="form-message span-all" id="formMessage"></p><button class="button primary span-all" type="submit">${reg?'ساخت حساب':'ورود به حساب'}</button></form><p class="subtitle">بازیابی رمز عبور بدون ایمیل یا شماره همراه در این نسخه ممکن نیست؛ رمز خود را نگهداری کنید.</p>`);$('#authForm').onsubmit=e=>submitForm(e,async f=>{const d=await api(reg?'register':'login',{method:'POST',body:Object.fromEntries(new FormData(f))});state.user=d.user;state.csrf=d.csrf;updateAccount();modal.close();notify('با موفقیت وارد شدید')})}
+function options(obj,val){return Object.entries(obj).map(([k,v])=>`<option value="${k}" ${val===k?'selected':''}>${v}</option>`).join('')}
+function listingForm(a={}){open(a.id?'ویرایش آگهی':'ثبت آگهی',`<form id="listingForm" class="form-grid"><label class="span-all">عنوان آگهی<input name="title" required minlength="3" maxlength="100" value="${escape(a.title||'')}"></label><label>پلتفرم آگهی<select name="platform">${options(platforms,a.platform||state.view)}</select></label><label>نوع دارایی<select name="kind">${options(kinds,a.kind)}</select></label><label>تعداد اعضا یا دنبال‌کنندگان<input name="members" required type="number" min="0" max="100000000000000" value="${escape(a.members??'')}"></label><label>قیمت به تومان<input name="price" required type="number" min="0" max="100000000000000" value="${escape(a.price??'')}"></label><label>پلتفرم ارتباطی<select name="contact_platform">${options(platforms,a.contact_platform)}</select></label><label>آیدی فروشنده<input name="contact_id" required maxlength="33" value="${escape(a.contact_id||'')}" dir="ltr" placeholder="@username"></label><label class="span-all">توضیحات اختیاری<textarea name="description" maxlength="1500">${escape(a.description||'')}</textarea></label><p class="subtitle span-all">آگهی‌ها پیش از انتشار نیازمند بررسی مدیر هستند.</p><p class="form-message span-all" id="formMessage"></p><button class="button primary span-all" type="submit">${a.id?'ذخیره تغییرات':'ثبت آگهی'}</button></form>`);$('#listingForm').onsubmit=e=>submitForm(e,async f=>{const data=Object.fromEntries(new FormData(f));data.members=Number(data.members);data.price=Number(data.price);const d=await api('listings'+(a.id?'/'+a.id:''),{method:a.id?'PUT':'POST',body:data});modal.close();notify('وضعیت آگهی: '+statuses[d.status]);loadMarket()})}
+async function submitForm(event, fn){event.preventDefault();const f=event.currentTarget,button=f.querySelector('[type=submit]'),message=f.querySelector('#formMessage');button.disabled=true;if(message)message.textContent='';try{await fn(f)}catch(e){if(message)message.textContent=e.message;else notify(e.message)}finally{button.disabled=false}}
+async function dashboard(){try{const d=await api('mine');state.mine=d.listings;open('پنل کاربری',`<div class="modal-tabs"><button id="newListing">ثبت آگهی</button>${state.user.role==='admin'?'<button id="adminPanel">مدیریت سایت</button>':''}<button id="logout">خروج</button></div><h3 class="section-title">آگهی‌های من</h3><div class="listing-grid">${d.listings.length?d.listings.map(a=>listingCard(a,true)).join(''):'<div class="empty-state">هنوز آگهی ثبت نکرده‌اید.</div>'}</div>`)}catch(e){notify(e.message)}}
+async function admin(){try{const d=await api('admin/overview');state.admin=d;const counts=['published','pending','rejected'].map(s=>statuses[s]+': '+num(d.listings.filter(x=>x.status===s).length)).join(' · ');
+ open('مدیریت سایت',`<p class="subtitle">کاربران: ${num(d.users.length)} · آگهی‌ها: ${num(d.listings.length)}<br>${counts}</p><div class="modal-tabs"><button id="newBanner">تبلیغ جدید</button></div><h3 class="section-title">آگهی‌ها</h3>${d.listings.map(x=>`<div class="dashboard-row"><h3>${escape(x.title)}</h3><p>${escape(x.username)} · ${escape(statuses[x.status])}</p><div class="dashboard-actions"><button data-admin-status="${x.id}:published">انتشار</button><button data-admin-status="${x.id}:pending">انتظار</button><button data-admin-status="${x.id}:rejected">رد</button><button data-admin-remove="${x.id}">حذف</button></div></div>`).join('')||'<p class="subtitle">آگهی‌ای وجود ندارد.</p>'}<h3 class="section-title">کاربران</h3>${d.users.map(u=>`<div class="dashboard-row"><h3>${escape(u.username)}</h3><p>${u.role==='admin'?'مدیر':u.blocked?'مسدود':'فعال'}</p>${u.role==='user'?`<div class="dashboard-actions"><button data-block="${u.id}:${u.blocked?0:1}">${u.blocked?'رفع مسدودی':'مسدودسازی'}</button></div>`:''}</div>`).join('')}<h3 class="section-title">گزارش‌ها</h3>${d.reports.map(r=>`<div class="dashboard-row"><h3>آگهی ${num(r.listing_id)}</h3><p>${escape(r.username)}: ${escape(r.reason)}</p></div>`).join('')||'<p class="subtitle">گزارشی وجود ندارد.</p>'}<h3 class="section-title">تبلیغات</h3>${d.banners.map(b=>`<div class="dashboard-row"><h3>${escape(b.title)}</h3><p>${escape(platforms[b.platform])} · ${b.active?'فعال':'غیرفعال'} · ${escape(b.starts)} تا ${escape(b.ends)}</p><div class="dashboard-actions"><button data-banner-edit="${b.id}">ویرایش</button><button data-banner-delete="${b.id}">حذف</button></div></div>`).join('')||'<p class="subtitle">تبلیغی وجود ندارد.</p>'}`)}catch(e){notify(e.message)}}
+function bannerForm(b={}){open(b.id?'ویرایش تبلیغ':'تبلیغ جدید',`<form id="bannerForm" class="form-grid"><label class="span-all">عنوان<input name="title" required maxlength="100" value="${escape(b.title||'')}"></label><label>صفحه نمایش<select name="platform">${options(platforms,b.platform)}</select></label><label>وضعیت<select name="active"><option value="1" ${b.active?'selected':''}>فعال</option><option value="0" ${!b.active?'selected':''}>غیرفعال</option></select></label><label class="span-all">لینک مقصد<input type="url" name="url" required value="${escape(b.url||'')}"></label><label>تاریخ شروع میلادی<input type="date" name="starts" required value="${escape(b.starts||'')}"></label><label>تاریخ پایان میلادی<input type="date" name="ends" required value="${escape(b.ends||'')}"></label><label class="span-all">تصویر بنر ${b.id?'(برای حفظ تصویر فعلی خالی بگذارید)':''}<input type="file" name="image" accept="image/jpeg,image/png,image/webp" ${b.id?'':'required'}></label><p class="form-message span-all" id="formMessage"></p><button type="submit" class="button primary span-all">ذخیره تبلیغ</button></form>`);$('#bannerForm').onsubmit=e=>submitForm(e,async f=>{await api('admin/banners'+(b.id?'/'+b.id:''),{method:'POST',body:new FormData(f)});notify('تبلیغ ذخیره شد');admin()})}
+$('#accountButton').onclick=()=>state.online?(state.user?dashboard():authForm()):notify('برای ورود، سرور باید فعال باشد.');
+$('#addButton').onclick=()=>state.online?(state.user?listingForm():authForm()):notify('برای ثبت آگهی، سرور باید فعال باشد.');
+$('#closeModal').onclick=()=>modal.close();$('#copyCreator').onclick=()=>copy('@Doctor_PiTeR');
+$('#profile').onerror=()=>{$('#profile').hidden=true;$('#profileFallback').hidden=false};if($('#profile').complete&&!$('#profile').naturalWidth)$('#profile').onerror();
+['query','kindFilter','minPrice','maxPrice','minMembers','sort'].forEach(id=>$('#'+id).addEventListener(id==='query'||id.startsWith('min')||id==='maxPrice'?'input':'change',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(loadMarket,250)}));
+$('#clearFilters').onclick=()=>{['query','kindFilter','minPrice','maxPrice','minMembers'].forEach(id=>$('#'+id).value='');$('#sort').value='new';loadMarket()};
+body.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;try{
+ if(t.dataset.authMode)authForm(t.dataset.authMode);
+ else if(t.dataset.copy)copy(t.dataset.copy);
+ else if(t.id==='newListing')listingForm();
+ else if(t.id==='logout'){await api('logout',{method:'POST',body:{}});state.user=null;state.csrf='';updateAccount();modal.close();notify('خارج شدید')}
+ else if(t.dataset.edit){const a=state.mine.find(x=>x.id===Number(t.dataset.edit));if(a)listingForm(a)}
+ else if(t.dataset.delete&&confirm('این آگهی حذف شود؟')){await api('listings/'+t.dataset.delete,{method:'DELETE',body:{}});dashboard();loadMarket()}
+ else if(t.id==='adminPanel')admin();else if(t.id==='newBanner')bannerForm();
+ else if(t.dataset.bannerEdit){const b=state.admin.banners.find(x=>x.id===Number(t.dataset.bannerEdit));if(b)bannerForm(b)}
+ else if(t.dataset.bannerDelete&&confirm('تبلیغ حذف شود؟')){await api('admin/banners/'+t.dataset.bannerDelete,{method:'DELETE',body:{}});admin();loadMarket()}
+ else if(t.dataset.adminStatus){const [id,status]=t.dataset.adminStatus.split(':');await api('admin/listings/'+id,{method:'PATCH',body:{status}});admin();loadMarket()}
+ else if(t.dataset.adminRemove&&confirm('این آگهی حذف شود؟')){await api('admin/listings/'+t.dataset.adminRemove,{method:'DELETE',body:{}});admin();loadMarket()}
+ else if(t.dataset.block){const [id,blocked]=t.dataset.block.split(':');await api('admin/users/'+id,{method:'PATCH',body:{blocked:blocked==='1'}});admin()}
+ }catch(err){notify(err.message)}});
+$('#listings').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.copy)copy(t.dataset.copy);else if(t.dataset.report){if(!state.user){authForm();return}const reason=prompt('دلیل گزارش آگهی را بنویسید:');if(reason!==null)try{await api('listings/'+t.dataset.report+'/report',{method:'POST',body:{reason}});notify('گزارش ثبت شد')}catch(err){notify(err.message)}}});
+window.addEventListener('hashchange',setView);
+(async()=>{await session();setView()})();
 })();
